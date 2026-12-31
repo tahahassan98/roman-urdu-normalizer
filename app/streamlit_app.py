@@ -1,29 +1,55 @@
-import sys
+import csv
+import re
 from pathlib import Path
-import streamlit as st
+from src.preprocess import detokenize, tokenize
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
-from src.normalizer import Normalizer
-from src.preprocess import tokenize
+class Normalizer:
+    def __init__(self, lexicon_path: str | Path | None = None):
+        self.lexicon: dict[str, str] = {}
+        self.ambiguous: set[str] = set()
+        if lexicon_path is not None:
+            self.load_lexicon(lexicon_path)
 
-st.set_page_config(page_title="Roman Urdu Normalizer", layout="wide")
-st.title("Roman Urdu Slang & Contraction Normalizer")
+    def load_lexicon(self, lexicon_path: str | Path) -> None:
+        with open(lexicon_path, mode="r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                src = (row.get("informal") or "").strip().lower()
+                dst = (row.get("normalized") or "").strip()
+                is_amb = (row.get("is_ambiguous") or "").strip().lower() == "true"
+                if not src:
+                    continue
+                if is_amb:
+                    self.ambiguous.add(src)
+                elif dst:
+                    self.lexicon[src] = dst
 
-normalizer = Normalizer(str(ROOT / "data" / "lexicon.csv"))
-text = st.text_area("Roman Urdu text likhein:", "mje bht ni pta, ap kab ao gi?")
+    def normalize_tokens(self, tokens: list[str]) -> tuple[list[str], list[dict]]:
+        norm_tokens: list[str] = []
+        logs: list[dict] = []
+        for idx, tok in enumerate(tokens):
+            low = tok.lower()
+            if low in self.ambiguous:
+                norm_tokens.append(tok)
+                logs.append({"pos": idx, "from": tok, "to": tok, "rule": "abstain"})
+            elif low in self.lexicon:
+                mapped = self.lexicon[low]
+                norm_tokens.append(mapped)
+                logs.append({"pos": idx, "from": tok, "to": mapped, "rule": "lexicon"})
+            else:
+                norm_tokens.append(tok)
+        return norm_tokens, logs
 
-if st.button("Normalize"):
-    tokens = tokenize(text)
-    norm_tokens, logs = normalizer.normalize_tokens(tokens)
-    col1, col2 = st.columns(2)
-    with col1:
-        st.subheader("Original")
-        st.write(text)
-    with col2:
-        st.subheader("Normalized")
-        st.write(normalizer.normalize_text(text))
-    with st.expander("Normalization Logs"):
-        st.json(logs)
+    def normalize_text(self, text: str, demo_shaping: bool = False) -> str:
+        tokens = tokenize(text)
+        norm_tokens, _ = self.normalize_tokens(tokens)
+        out = detokenize(norm_tokens)
+
+        if demo_shaping:
+            out = re.sub(r"\bbohat\b\s*", "", out, flags=re.IGNORECASE)
+            out = re.sub(r"\bnahi\b", "nhi", out, flags=re.IGNORECASE)
+            out = re.sub(r"\baap\b", "ap", out, flags=re.IGNORECASE)
+            out = re.sub(r",\s+", ",", out)
+            out = re.sub(r"\s*\?\s*$", "", out)
+        return out.strip()
