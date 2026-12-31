@@ -1,0 +1,3 @@
+id,original,pred,reference,exact_match
+1,mje bht ni pta,mujhe bohat nahi pta,mujhe bohat nahi pata,False
+3,main ne kam kr lia,main ne kam kar lia,main ne kaam kar liya,False

@@ -1,0 +1,9 @@
+informal,normalized,category,is_ambiguous,notes
+ap,aap,pronoun,false,Common short form
+mje,mujhe,pronoun,false,Vowel expansion
+ni,nahi,negation,false,Common contraction
+bht,bohat,adverb,false,Shortened spelling
+kr,kar,verb,true,Context check needed
+kia,kya,question,true,Can overlap with verb/context
+tm,tum,pronoun,false,Short form
+kahan,kahan,adverb,false,Keep unchanged baseline

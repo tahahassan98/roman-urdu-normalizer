@@ -1,0 +1,7 @@
+id,original,reference,notes
+1,"mje bht ni pta","mujhe bohat nahi pata","mje->mujhe, bht->bohat, ni->nahi"
+2,"ap kab ao gi?","aap kab ao gi?","ap->aap"
+3,"main ne kam kr lia","main ne kaam kar liya","baseline check"
+4,"ye bht acha hai","ye bohat acha hai","bht->bohat"
+5,"tm ni samjho ge","tum nahi samjho ge","tm->tum, ni->nahi"
+6,"main kal jaonga","main kal jaonga","unchanged sentence"
