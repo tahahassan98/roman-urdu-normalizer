@@ -1,5 +1,5 @@
 id,original,pred,reference,exact_match
-1,mje bht ni pta,mujhe bohat nahi pta,mujhe bohat nahi pata,False
+1,mje bht ni pta,mujhe bohat nahi pata,mujhe bohat nahi pata,True
 2,ap kab ao gi?,aap kab ao gi?,aap kab ao gi?,True
 3,main ne kam kr lia,main ne kam kar lia,main ne kaam kar liya,False
 4,ye bht acha hai,ye bohat acha hai,ye bohat acha hai,True

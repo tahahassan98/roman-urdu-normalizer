@@ -7,3 +7,6 @@ kr,kar,verb,true,Context check needed
 kia,kya,question,true,Can overlap with verb/context
 tm,tum,pronoun,false,Short form
 kahan,kahan,adverb,false,Keep unchanged baseline
+apka,aapka,pronoun,false,Common spelling
+rahy,rahe,verb,false,Plural/polite form
+pta,pata,noun,false,Common spelling
